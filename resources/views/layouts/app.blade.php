@@ -20,7 +20,18 @@
     {{-- Favicon --}}
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>⬡</text></svg>">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @php
+        $manifestPath = public_path('build/manifest.json');
+        $manifest = file_exists($manifestPath) ? json_decode(file_get_contents($manifestPath), true) : [];
+        $cssFile = $manifest['resources/css/app.css']['file'] ?? null;
+        $jsFile  = $manifest['resources/js/app.js']['file'] ?? null;
+    @endphp
+    @if($cssFile && $jsFile && !file_exists(public_path('hot')))
+        <link rel="stylesheet" href="/build/{{ $cssFile }}">
+        <script type="module" src="/build/{{ $jsFile }}"></script>
+    @else
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
 
     @stack('head')
 </head>

@@ -24,6 +24,7 @@ Route::get('/privacy',    [StaticPageController::class, 'privacy'])->name('priva
 Route::get('/resume',     [StaticPageController::class, 'resume'])->name('resume');
 
 // Projects
+Route::permanentRedirect('/projects', '/work');
 Route::get('/work',       [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/work/{slug}', [ProjectController::class, 'show'])->name('projects.show');
 
@@ -53,7 +54,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [Admin\DashboardController::class, 'index'])->name('dashboard');
 
         // Projects
-        Route::resource('projects', Admin\ProjectController::class);
+        Route::resource('projects', Admin\ProjectController::class)->except(['show']);
 
         // Messages
         Route::get('/messages', [Admin\MessageController::class, 'index'])->name('messages.index');

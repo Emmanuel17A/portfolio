@@ -50,11 +50,14 @@ class ContactController extends Controller
         // Send email notification if SMTP configured
         try {
             if (config('mail.mailers.smtp.host') !== 'mailpit') {
+                $category = $validated['project_category'] ?? 'N/A';
+                $budget   = $validated['budget'] ?? 'N/A';
+
                 Mail::raw(
                     "New contact from {$validated['name']} ({$validated['email']}):\n\n" .
                     "Subject: {$validated['subject']}\n" .
-                    "Category: {$validated['project_category']}\n" .
-                    "Budget: {$validated['budget']}\n\n" .
+                    "Category: {$category}\n" .
+                    "Budget: {$budget}\n\n" .
                     $validated['message'],
                     function ($mail) use ($validated) {
                         $mail->to(config('app.admin_email', 'emmanuelmwangata26@gmail.com'))

@@ -21,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        if (request()->header('X-Forwarded-Proto') === 'https' || str_ends_with(request()->getHost(), '.lhr.life')) {
+        if ($this->app->isLocal() && (request()->header('X-Forwarded-Proto') === 'https' || str_ends_with(request()->getHost(), '.lhr.life'))) {
             URL::forceRootUrl('https://' . request()->getHttpHost());
             URL::forceScheme('https');
         }

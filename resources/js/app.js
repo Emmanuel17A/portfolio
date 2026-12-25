@@ -5,6 +5,60 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 window.Alpine = Alpine;
+
+/* =============================================
+   MOBILE MENU (shared Alpine store)
+   ============================================= */
+Alpine.store('mobileMenu', {
+    open: false,
+    toggle() {
+        this.open = !this.open;
+        document.body.style.overflow = this.open ? 'hidden' : '';
+    },
+    close() {
+        this.open = false;
+        document.body.style.overflow = '';
+    },
+});
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth >= 768 && Alpine.store('mobileMenu').open) {
+        Alpine.store('mobileMenu').close();
+    }
+}, { passive: true });
+
+window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && Alpine.store('mobileMenu').open) {
+        Alpine.store('mobileMenu').close();
+    }
+});
+
+/* =============================================
+   PROJECT FILTER
+   ============================================= */
+window.projectFilter = (initialCategory = 'all') => ({
+    active: initialCategory,
+    filter(category) {
+        this.active = category;
+        const cards = document.querySelectorAll('.project-card-wrap');
+        cards.forEach(card => {
+            const show = category === 'all' || card.dataset.category === category;
+            if (show) {
+                card.style.display = '';
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(12px)';
+                requestAnimationFrame(() => {
+                    card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                });
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    },
+});
+
 Alpine.start();
 
 /* =============================================
@@ -48,15 +102,6 @@ Alpine.start();
     toggle();
     window.addEventListener('scroll', toggle, { passive: true });
 })();
-
-/* =============================================
-   MOBILE MENU
-   ============================================= */
-window.mobileMenu = () => ({
-    open: false,
-    toggle() { this.open = !this.open; document.body.style.overflow = this.open ? 'hidden' : ''; },
-    close() { this.open = false; document.body.style.overflow = ''; },
-});
 
 /* =============================================
    SCROLL REVEAL (IntersectionObserver)
@@ -166,32 +211,6 @@ window.animateCounter = (el) => {
 
     counters.forEach(el => obs.observe(el));
 })();
-
-/* =============================================
-   PROJECT FILTER
-   ============================================= */
-window.projectFilter = (initialCategory = 'all') => ({
-    active: initialCategory,
-    filter(category) {
-        this.active = category;
-        const cards = document.querySelectorAll('.project-card-wrap');
-        cards.forEach(card => {
-            const show = category === 'all' || card.dataset.category === category;
-            if (show) {
-                card.style.display = '';
-                card.style.opacity = '0';
-                card.style.transform = 'translateY(12px)';
-                requestAnimationFrame(() => {
-                    card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-                    card.style.opacity = '1';
-                    card.style.transform = 'translateY(0)';
-                });
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    },
-});
 
 /* =============================================
    MAGNETIC BUTTON EFFECT

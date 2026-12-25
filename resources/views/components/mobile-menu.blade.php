@@ -1,20 +1,19 @@
 <div
     id="mobile-menu"
-    x-data="mobileMenu()"
-    :class="{ 'open': open }"
+    :class="{ 'open': $store.mobileMenu.open }"
     class="mobile-menu md:hidden"
-    :aria-hidden="(!open).toString()"
+    :aria-hidden="(!$store.mobileMenu.open).toString()"
     role="dialog"
     aria-label="Mobile navigation">
 
     <nav class="space-y-0">
-        <a href="{{ route('home') }}"          @click="close()" class="mobile-nav-link">Home</a>
-        <a href="{{ route('about') }}"         @click="close()" class="mobile-nav-link">About</a>
-        <a href="{{ route('projects.index') }}" @click="close()" class="mobile-nav-link">Work</a>
-        <a href="{{ route('services') }}"      @click="close()" class="mobile-nav-link">Services</a>
-        <a href="{{ route('skills') }}"        @click="close()" class="mobile-nav-link">Skills</a>
-        <a href="{{ route('experience') }}"    @click="close()" class="mobile-nav-link">Experience</a>
-        <a href="{{ route('contact') }}"       @click="close()" class="mobile-nav-link">Contact</a>
+        <a href="{{ route('home') }}"          @click="$store.mobileMenu.close()" class="mobile-nav-link">Home</a>
+        <a href="{{ route('about') }}"         @click="$store.mobileMenu.close()" class="mobile-nav-link">About</a>
+        <a href="{{ route('projects.index') }}" @click="$store.mobileMenu.close()" class="mobile-nav-link">Work</a>
+        <a href="{{ route('services') }}"      @click="$store.mobileMenu.close()" class="mobile-nav-link">Services</a>
+        <a href="{{ route('skills') }}"        @click="$store.mobileMenu.close()" class="mobile-nav-link">Skills</a>
+        <a href="{{ route('experience') }}"    @click="$store.mobileMenu.close()" class="mobile-nav-link">Experience</a>
+        <a href="{{ route('contact') }}"       @click="$store.mobileMenu.close()" class="mobile-nav-link">Contact</a>
     </nav>
 
     <div class="mt-10 flex items-center gap-4">

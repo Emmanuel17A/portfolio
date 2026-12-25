@@ -93,7 +93,7 @@
                 </h2>
                 <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     @foreach($category['skills'] as $skill)
-                    <div class="service-card group cursor-default" x-data="{ open: false }" @mouseenter="open = true" @mouseleave="open = false">
+                    <div class="service-card group cursor-pointer" x-data="{ open: false }" @click="open = !open" @mouseenter="if (window.matchMedia('(hover: hover)').matches) open = true" @mouseleave="if (window.matchMedia('(hover: hover)').matches) open = false">
                         <div class="service-card-accent"></div>
                         <div class="flex items-start justify-between gap-2">
                             <h3 class="font-mono text-sm text-sand-200 font-medium">{{ $skill['name'] }}</h3>
@@ -101,7 +101,7 @@
                                 <path d="M6 1v10M1 6h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
                             </svg>
                         </div>
-                        <div x-show="open" x-collapse class="mt-2">
+                        <div x-show="open" x-transition x-cloak class="mt-2">
                             <p class="text-sand-600 text-xs leading-relaxed">{{ $skill['notes'] }}</p>
                         </div>
                     </div>

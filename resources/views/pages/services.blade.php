@@ -84,7 +84,7 @@
                             <h2 class="font-display text-2xl text-sand-100">{{ $service['title'] }}</h2>
                         </div>
                         <p class="text-sand-400 text-lg mb-4">{{ $service['summary'] }}</p>
-                        <div x-show="open" x-collapse class="text-sand-500 leading-relaxed mb-5">
+                        <div x-show="open" x-transition x-cloak class="text-sand-500 leading-relaxed mb-5">
                             {{ $service['details'] }}
                         </div>
                         <button @click="open = !open"
